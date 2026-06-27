@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friend Chat - Real-time Messaging</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="loginContainer" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-comments"></i>
+                <h1>Friend Chat</h1>
+            </div>
+            <div class="login-content">
+                <p class="login-subtitle">Enter your username to start chatting</p>
+                <input 
+                    type="text" 
+                    id="usernameInput" 
+                    class="username-input" 
+                    placeholder="Your username"
+                    maxlength="20"
+                >
+                <button id="joinBtn" class="join-btn">Join Chat</button>
+                <p class="login-hint">💡 Share the URL with your friend to chat together!</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="chatContainer" class="chat-container" style="display:none;">
+        <div class="url-bar">
+            <div class="url-display">
+                <i class="fas fa-link"></i>
+                <span id="chatUrl" class="url-text"></span>
+            </div>
+            <button id="copyUrlBtn" class="copy-url-btn" title="Copy URL">
+                <i class="fas fa-copy"></i>
+            </button>
+        </div>
+
+        <div class="chat-header">
+            <div class="header-left">
+                <i class="fas fa-comments"></i>
+                <div class="header-info">
+                    <h2>Friend Chat</h2>
+                    <span class="online-status"><span class="status-dot"></span> Online</span>
+                </div>
+            </div>
+            <button id="leaveBtn" class="leave-btn">
+                <i class="fas fa-sign-out-alt"></i> Leave
+            </button>
+        </div>
+
+        <div class="messages-container" id="messagesContainer"></div>
+
+        <div class="typing-indicator" id="typingIndicator" style="display:none;">
+            <span></span><span></span><span></span>
+        </div>
+
+        <div class="input-area">
+            <div class="tools-bar">
+                <button id="emojiBtn" class="tool-btn" title="Emoji">
+                    <i class="fas fa-smile"></i>
+                </button>
+                <button id="stickerBtn" class="tool-btn" title="Sticker">
+                    <i class="fas fa-image"></i>
+                </button>
+                <button id="gifBtn" class="tool-btn" title="GIF">
+                    <i class="fas fa-film"></i>
+                </button>
+            </div>
+
+            <textarea 
+                id="messageInput" 
+                class="message-input" 
+                placeholder="Type a message..."
+                rows="3"
+            ></textarea>
+
+            <button id="sendBtn" class="send-btn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+
+        <!-- Emoji Picker -->
+        <div id="emojiPicker" class="picker-container" style="display:none;">
+            <div class="picker-header">
+                <h3>Select Emoji</h3>
+                <button class="close-picker" onclick="closeEmojiPicker()">×</button>
+            </div>
+            <div class="emoji-grid" id="emojiGrid"></div>
+        </div>
+
+        <!-- Sticker Picker -->
+        <div id="stickerPicker" class="picker-container" style="display:none;">
+            <div class="picker-header">
+                <h3>Select Sticker</h3>
+                <button class="close-picker" onclick="closeStickerPicker()">×</button>
+            </div>
+            <div class="sticker-grid" id="stickerGrid"></div>
+        </div>
+
+        <!-- GIF Picker -->
+        <div id="gifPicker" class="picker-container" style="display:none;">
+            <div class="picker-header">
+                <h3>Search GIFs</h3>
+                <button class="close-picker" onclick="closeGifPicker()">×</button>
+            </div>
+            <input 
+                type="text" 
+                id="gifSearch" 
+                class="gif-search" 
+                placeholder="Search for GIFs..."
+            >
+            <div class="gif-grid" id="gifGrid"></div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
